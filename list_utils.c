@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   lis_utils.c                                        :+:      :+:    :+:   */
+/*   list_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 08:48:46 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/04 08:49:37 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/04 10:45:11 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,20 @@ void free_list(t_node *top)
         top = top->next;
         free(temp);
     }
+}
+int is_sorted(t_node *top)
+{
+    int last;
+    if (top == NULL || top->next == NULL)
+        return 1;
+    last = top->value;
+    top = top->next;
+    while (top)
+    {
+        if (last > top->value)
+            return 0;
+        last = top->value;
+        top = top->next;
+    }
+    return 1;
 }

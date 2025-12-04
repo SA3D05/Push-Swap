@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lis.c                                              :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/12/04 10:29:33 by satifi            #+#    #+#             */
+/*   Updated: 2025/12/04 12:39:34 by satifi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
-int max(int *arr, int i, int *lis, int size)
+static int max(int *arr, int i, int *lis, int size)
 {
     int j;
     int max;
@@ -16,7 +28,7 @@ int max(int *arr, int i, int *lis, int size)
     return max;
 }
 
-int arr_max_index(int *lis, int size)
+static int arr_max_index(int *lis, int size)
 {
     int i;
     int max;
@@ -32,7 +44,7 @@ int arr_max_index(int *lis, int size)
     return max;
 }
 
-int *will_stay(int *arr, int *lis, int size)
+static int *will_stay(int *arr, int *lis, int size)
 {
     int current_value;
     int current_lis;
@@ -59,15 +71,14 @@ int *will_stay(int *arr, int *lis, int size)
     return res;
 }
 
-int *lis(int *arr, int size)
+static int *lis(int *arr, int size)
 {
     int *lis;
     int *stay;
-
     int i;
 
-    lis = malloc(sizeof(int) * size);
     i = 0;
+    lis = malloc(sizeof(int) * size);
     while (i < size)
         lis[i++] = 1;
     i = size - 1;
@@ -84,7 +95,7 @@ int *lis(int *arr, int size)
     free(lis);
     return stay;
 }
-void keep_lis(t_node **a, t_node **b)
+void push_non_lis(t_node **a, t_node **b)
 {
     int *lis_arr;
     int j;
@@ -94,17 +105,17 @@ void keep_lis(t_node **a, t_node **b)
     i = 0;
     j = 0;
     lis_arr = lis(to_arr(*a), list_len(*a));
-    len = list_len(a);
+    len = list_len(*a);
 
     while (i < len)
     {
         if ((*a)->index == lis_arr[j])
         {
-            do_op("ra", &a, &b);
+            do_op("ra", a, b);
             j++;
         }
         else
-            do_op("pb", &a, &b);
+            do_op("pb", a, b);
         i++;
     }
     free(lis_arr);

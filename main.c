@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 17:00:31 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/04 08:52:40 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/04 18:12:00 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,16 +36,19 @@ int main(int ac, char **av)
 
     b = NULL;
     a = NULL;
-
-    if (!init_list(ac, av, &a))
+    if (ac == 1)
         return 1;
-    keep_lis(&a, &b);
-    move_to_a(&a, &b);
-
+    if (!init_list(ac, av, &a))
+    {
+        write(1, "Error", 5);
+        return 1;
+    }
+    display(a, b);
+    return 0;
+    push_non_lis(&a, &b);
+    move_b_to_a(&a, &b);
     while (!is_sorted(a))
         go_to_top(&a, &b, get_min_value(a), 'a');
-
-    display(a, b);
     free_list(a);
     free_list(b);
 
