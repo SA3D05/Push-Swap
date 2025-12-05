@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 08:48:46 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/04 10:45:11 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/05 12:08:45 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,15 +59,22 @@ int is_sorted(t_node *top)
 {
     int last;
     if (top == NULL || top->next == NULL)
+    {
+        // fprintf(stderr, "the list is empty or has one element\n");
         return 1;
+    }
     last = top->value;
     top = top->next;
     while (top)
     {
         if (last > top->value)
+        {
+            // fprintf(stderr, "inpute deja sorted\n");
             return 0;
+        }
         last = top->value;
         top = top->next;
     }
+    // fprintf(stderr, "the list is sorted\n");
     return 1;
 }

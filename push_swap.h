@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:09:31 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/05 09:13:37 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/05 12:01:22 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,9 @@ typedef struct s_priority
 	int value_of_index_in_a;
 } t_priority;
 
+void display(t_node *a, t_node *b);
 // the moves
+void sa(t_node **top_a);
 void pa(t_node **top_a, t_node **top_b);
 void pb(t_node **top_a, t_node **top_b);
 void ra_rb(t_node **top);
@@ -50,7 +52,6 @@ int init_list(int ac, char **av, t_node **top);
 
 // part 1
 void push_non_lis(t_node **a, t_node **b);
-int is_str_digit(char *str);
 int is_char_digit(char c);
 int is_there_ascii(char *str);
 int to_int(char *str);
@@ -60,7 +61,6 @@ void move_b_to_a(t_node **a, t_node **b);
 void save_moves(t_node **a, t_node **b, int target_value_a, int target_value_b);
 void move(t_node **a, t_node **b, t_priority best);
 int get_cost_to_top(t_node *top, int target_index);
-void move_to_top(t_node **a, t_node **b, int target);
 void go_to_top(t_node **a, t_node **b, int target_value, char stack);
 int find_target_index_in_a(t_node *a, int target_value);
 // utils
@@ -69,4 +69,5 @@ int value_of(t_node *top, int target_index);
 int get_min_value(t_node *top);
 int get_max_value(t_node *top);
 
+void short_sort(t_node **a, t_node **b);
 #endif

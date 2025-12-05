@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 08:35:45 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/05 09:08:58 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/05 12:08:45 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,11 @@ static int check_dup(t_node *top)
 		while (temp)
 		{
 			if (top->value == temp->value)
+			{
+
+				// fprintf(stderr, "there is a duplicate\n");
 				return 0;
+			}
 			temp = temp->next;
 		}
 		top = top->next;
@@ -58,25 +62,36 @@ static int check_dup(t_node *top)
 int is_valide(char *str)
 {
 	int i;
-
 	if (!is_there_ascii(str))
+	{
+		// fprintf(stderr, "input not valide\n");
 		return 0;
+	}
 	i = 0;
 	while (str[i])
 	{
 		if (str[i] == ' ')
 		{
 			if (str[i + 1] == ' ')
+			{
+				// fprintf(stderr, "input not valide\n");
 				return 0;
-			else if (str[i + 1] == '\0')
-				return 0;
+			}
+			// else if (str[i + 1] == '\0')
+			// {
+			// 	// fprintf(stderr, "input not valide\n");
+			// 	return 0;
+			// }
 			else
 				i++;
 		}
 		else
 		{
 			if (!is_number(str, &i))
+			{
+				// fprintf(stderr, "input not valide\n");
 				return 0;
+			}
 		}
 	}
 	return 1;
@@ -102,6 +117,17 @@ int preper_input(char *str, t_node **top)
 		}
 		while (is_char_digit(str[i]))
 			current_number = current_number * 10 + (str[i++] - '0');
+		if (sign == 1 && current_number > (long)2147483647)
+		{
+
+			// fprintf(stderr, "int limits errot\n");
+			return 0;
+		}
+		else if (sign == -1 && current_number > (long)2147483648)
+		{
+			// fprintf(stderr, "int limits errot\n");
+			return 0;
+		}
 		push(current_number * sign, top, insertion_index);
 		current_number = 0;
 		insertion_index += 1;
@@ -120,12 +146,14 @@ int init_list(int ac, char **av, t_node **top)
 	{
 		if (!is_valide(av[1]))
 			return 0;
-		preper_input(av[1], top);
+		else if (!preper_input(av[1], top))
+			return 0;
+		// fprintf(stderr, "pass input validate success!\n");
 	}
 	else
 	{
 		while (i < ac)
-			if (!is_str_digit(av[i++]))
+			if (!is_valide(av[i++]))
 				return 0;
 		i = 1;
 		while (i < ac)
@@ -136,6 +164,10 @@ int init_list(int ac, char **av, t_node **top)
 		}
 	}
 	if (!check_dup(*top) || is_sorted(*top))
+	{
+		// fprintf(stderr, "sort or dup errot\n");
 		return 0;
+	}
+	// fprintf(stderr, "initial the linked list successfully!\n");
 	return 1;
 }

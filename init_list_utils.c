@@ -6,25 +6,12 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/05 08:35:30 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/05 09:02:20 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/05 10:38:16 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int is_str_digit(char *str)
-{
-    int i = 0;
-    while (str[i])
-    {
-        if (str[i] == '-')
-            i++;
-        else if (str[i] < '0' || str[i] > '9')
-            return 0;
-        i++;
-    }
-    return 1;
-}
 int is_char_digit(char c)
 {
     if (c >= '0' && c <= '9')

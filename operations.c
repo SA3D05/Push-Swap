@@ -6,11 +6,23 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/04 08:50:16 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/04 10:28:33 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/05 11:25:35 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+void sa(t_node **top_a)
+{
+    t_node *temp;
+
+    if (!*top_a || !(*top_a)->next)
+        return;
+    temp = *top_a;
+    *top_a = (*top_a)->next;
+    temp->next = (*top_a)->next;
+    (*top_a)->next = temp;
+}
 
 void pa(t_node **top_a, t_node **top_b)
 {
