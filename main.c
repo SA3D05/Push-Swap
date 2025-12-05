@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 17:00:31 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/04 18:12:00 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/05 09:12:30 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,16 @@ int main(int ac, char **av)
         return 1;
     if (!init_list(ac, av, &a))
     {
+        free_list(a);
         write(1, "Error", 5);
         return 1;
     }
     display(a, b);
-    return 0;
     push_non_lis(&a, &b);
     move_b_to_a(&a, &b);
     while (!is_sorted(a))
         go_to_top(&a, &b, get_min_value(a), 'a');
     free_list(a);
     free_list(b);
-
     return 0;
 }

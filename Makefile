@@ -3,7 +3,7 @@
 NAME=push_swap
 CC=cc
 CFLAGS=-Wall -Wextra
-SRC=evacuation_utils.c evacuation.c global_utils.c init_list.c  lis.c operations_utils.c operations.c  list_utils.c main.c 
+SRC=evacuation_utils.c evacuation.c global_utils.c init_list.c  init_list_utils.c lis.c operations_utils.c operations.c  list_utils.c main.c 
 OBJ=$(SRC:.c=.o)
 
 all: $(OBJ)
