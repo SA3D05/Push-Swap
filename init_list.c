@@ -77,11 +77,11 @@ int is_valide(char *str)
 				// fprintf(stderr, "input not valide\n");
 				return 0;
 			}
-			// else if (str[i + 1] == '\0')
-			// {
-			// 	// fprintf(stderr, "input not valide\n");
-			// 	return 0;
-			// }
+			else if (str[i + 1] == '\0')
+			{
+				// fprintf(stderr, "input not valide\n");
+				return 0;
+			}
 			else
 				i++;
 		}
@@ -163,7 +163,7 @@ int init_list(int ac, char **av, t_node **top)
 			i++;
 		}
 	}
-	if (!check_dup(*top) || is_sorted(*top))
+	if (!check_dup(*top))
 	{
 		// fprintf(stderr, "sort or dup errot\n");
 		return 0;

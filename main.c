@@ -44,6 +44,11 @@ int main(int ac, char **av)
         write(2, "Error\n", 6);
         return 1;
     }
+    if (is_sorted(a))
+    {
+        free_list(a);
+        return 1;
+    }
     // fprintf(stderr, "ok\n");
     if (list_len(a) >= 2 && list_len(a) <= 5)
         short_sort(&a, &b);
@@ -55,7 +60,7 @@ int main(int ac, char **av)
         while (!is_sorted(a))
             go_to_top(&a, &b, get_min_value(a), 'a');
     }
-    display(a, b);
+    // display(a, b);
     free_list(a);
     free_list(b);
     return 0;
