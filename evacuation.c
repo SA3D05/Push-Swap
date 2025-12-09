@@ -12,13 +12,13 @@
 
 #include "push_swap.h"
 
-void move_b_to_a(t_node **a, t_node **b)
+void	move_b_to_a(t_node **a, t_node **b)
 {
-	t_priority best;
-	t_node *current_node;
-	int index_in_a;
-	int cost_a;
-	int cost_b;
+	t_priority	best;
+	t_node		*current_node;
+	int			index_in_a;
+	int			cost_a;
+	int			cost_b;
 
 	while (*b)
 	{
@@ -41,21 +41,23 @@ void move_b_to_a(t_node **a, t_node **b)
 	}
 }
 
-int find_target_index_in_a(t_node *a, int target_value)
+int	find_target_index_in_a(t_node *a, int target_value)
 {
-	int min_val = get_min_value(a);
-	int max_val = get_max_value(a);
-	int i;
+	int	min_val;
+	int	max_val;
+	int	i;
 
+	min_val = get_min_value(a);
+	max_val = get_max_value(a);
 	i = 0;
 	if (target_value > max_val || target_value < min_val)
-		return index_of(a, min_val);
+		return (index_of(a, min_val));
 	while (a->next)
 	{
 		if (a->value < target_value && a->next->value > target_value)
-			return i + 1;
+			return (i + 1);
 		a = a->next;
 		i++;
 	}
-	return 0;
+	return (0);
 }

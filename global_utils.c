@@ -12,39 +12,39 @@
 
 #include "push_swap.h"
 
-int index_of(t_node *top, int target_value)
+int	index_of(t_node *top, int target_value)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (top)
 	{
 		if (top->value == target_value)
-			return i;
+			return (i);
 		i++;
 		top = top->next;
 	}
-	return -1;
+	return (-1);
 }
 
-int value_of(t_node *top, int target_index)
+int	value_of(t_node *top, int target_index)
 {
-	int i;
+	int	i;
 
 	i = 0;
 	while (top)
 	{
 		if (i == target_index)
-			return top->value;
+			return (top->value);
 		i++;
 		top = top->next;
 	}
-	return i;
+	return (i);
 }
 
-int get_min_value(t_node *top)
+int	get_min_value(t_node *top)
 {
-	int min_value;
+	int	min_value;
 
 	min_value = top->value;
 	top = top->next;
@@ -54,12 +54,12 @@ int get_min_value(t_node *top)
 			min_value = top->value;
 		top = top->next;
 	}
-	return min_value;
+	return (min_value);
 }
 
-int get_max_value(t_node *top)
+int	get_max_value(t_node *top)
 {
-	int max_value;
+	int	max_value;
 
 	max_value = top->value;
 	top = top->next;
@@ -69,5 +69,5 @@ int get_max_value(t_node *top)
 			max_value = top->value;
 		top = top->next;
 	}
-	return max_value;
+	return (max_value);
 }
