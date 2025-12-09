@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker.c                                          :+:      :+:    :+:   */
+/*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 10:41:11 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 13:03:05 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/09 20:15:15 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,10 +45,12 @@ static int	execute_ops(t_node **a, t_node **b)
 	char	*str;
 
 	str = get_next_line(0);
+	if (!str)
+		return (0);
 	if (!is_op_valide(str))
 	{
-		free_list(a);
-		free_list(b);
+		free_list(*a);
+		free_list(*b);
 		write(2, "Error\n", 6);
 		return (0);
 	}
@@ -82,17 +84,22 @@ int	main(int ac, char **av)
 	t_node	*b;
 
 	if (ac == 1)
-		return (1);
+		return (0);
 	b = NULL;
 	a = NULL;
 	if (!init_list(ac, av, &a))
 	{
 		free_list(a);
 		write(2, "Error\n", 6);
-		return (1);
+		return (0);
+	}
+	if (is_sorted(a))
+	{
+		check_final(a, b);
+		return (0);
 	}
 	if (!execute_ops(&a, &b))
-		return (1);
+		return (0);
 	check_final(a, b);
 	return (0);
 }

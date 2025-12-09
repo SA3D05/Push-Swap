@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 10:41:27 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 12:09:29 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/09 18:40:13 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdio.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 500
@@ -27,9 +28,9 @@ typedef struct s_node
 	struct s_node	*next;
 }	t_node;
 
-void	sa(t_node **top_a);
 void	pa(t_node **top_a, t_node **top_b);
 void	pb(t_node **top_a, t_node **top_b);
+void	sa_sb(t_node **top);
 void	ra_rb(t_node **top);
 void	rra_rrb(t_node **top);
 int		ft_diff(char *s1, char *s2);
@@ -46,6 +47,7 @@ int		is_number(char *str, int *i);
 int		is_char_digit(char c);
 int		to_int(char *str);
 int		is_valide(char *str);
+int		is_overflow(unsigned long nb, int sign);
 int		preper_input(char *str, t_node **top);
 
 char	*ft_strdup(const char *s);

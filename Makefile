@@ -21,13 +21,21 @@ SRC_BONUS = main_bonus.c gnl_bonus.c gnl_utils_bonus.c \
 			
 OBJ_BONUS = $(SRC_BONUS:.c=.o)
 
-all: $(OBJ)
+all: $(NAME)
+
+$(NAME): $(OBJ) push_swap.h
 	$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
-bonus: $(OBJ_BONUS)
+$(OBJ): %.o: %.c push_swap.h
+	$(CC) $(CFLAGS) -c $< -o $@
+
+
+bonus: $(BONUS_NAME)
+
+$(BONUS_NAME): $(OBJ_BONUS) checker.h
 	$(CC) $(CFLAGS) $(OBJ_BONUS) -o $(BONUS_NAME)
 
-%.o: %.c push_swap.h
+$(OBJ_BONUS): %.o: %.c checker.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:

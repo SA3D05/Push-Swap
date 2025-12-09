@@ -6,26 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 11:32:59 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 12:00:19 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/09 20:12:55 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "checker.h"
 
-static void	ft_putstr_nl(char *str)
-{
-	int	i;
-
-	i = 0;
-	while (str[i])
-	{
-		write(1, &str[i], 1);
-		i++;
-	}
-	write(1, "\n", 1);
-}
-
-static int	ft_diff(char *s1, char *s2)
+int	ft_diff(char *s1, char *s2)
 {
 	int	i;
 
@@ -78,5 +65,4 @@ void	do_op(char *op, t_node **a, t_node **b)
 		rra_rrb(b);
 	else
 		both_ab(op, a, b);
-	ft_putstr_nl(op);
 }
