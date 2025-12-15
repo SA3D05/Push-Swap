@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/09 10:01:19 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 15:21:26 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/09 20:44:18 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,12 +62,11 @@ static int	get_next_nb(char *str, int *i, int *result)
 
 int	preper_input(char *str, t_node **top)
 {
-	int	i;
-	int	insertion_index;
-	int	current_number;
+	int			i;
+	int			current_number;
+	static int	insertion_index;
 
 	i = 0;
-	insertion_index = 0;
 	current_number = 0;
 	if (!is_valide(str))
 		return (0);
@@ -79,9 +78,8 @@ int	preper_input(char *str, t_node **top)
 			return (1);
 		if (!get_next_nb(str, &i, &current_number))
 			return (0);
-		push(current_number, top, insertion_index);
+		push(current_number, top, insertion_index++);
 		current_number = 0;
-		insertion_index += 1;
 	}
 	return (1);
 }

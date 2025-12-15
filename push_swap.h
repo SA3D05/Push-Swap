@@ -6,14 +6,13 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 15:09:31 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 18:27:07 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/15 17:56:15 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include <stdio.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -31,7 +30,6 @@ typedef struct s_priority
 	int		value_of_index_in_a;
 }	t_priority;
 
-void	display(t_node *a, t_node *b);
 void	sa_sb(t_node **top);
 void	pa(t_node **top_a, t_node **top_b);
 void	pb(t_node **top_a, t_node **top_b);

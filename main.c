@@ -6,28 +6,11 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/25 17:00:31 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 15:15:13 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/15 18:00:23 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
-void	display(t_node *a, t_node *b)
-{
-	fprintf(stderr, "stack a : ");
-	while (a)
-	{
-		fprintf(stderr, "%d ", a->value);
-		a = a->next;
-	}
-	fprintf(stderr, "\nstack b : ");
-	while (b)
-	{
-		fprintf(stderr, "%d ", b->value);
-		b = b->next;
-	}
-	fprintf(stderr, "\n\n");
-}
 
 static void	begin(t_node **a, t_node **b)
 {

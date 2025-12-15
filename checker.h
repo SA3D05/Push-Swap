@@ -6,20 +6,19 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 10:41:27 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/09 18:40:13 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/15 17:59:09 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CHECKER_H
 # define CHECKER_H
 
-# include <unistd.h>
-# include <stdlib.h>
-# include <stdio.h>
-
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 500
 # endif
+
+# include <unistd.h>
+# include <stdlib.h>
 
 typedef struct s_node
 {
