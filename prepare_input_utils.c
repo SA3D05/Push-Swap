@@ -60,7 +60,7 @@ int	is_overflow(unsigned long nb, int sign)
 {
 	if (sign == 1 && nb > (unsigned long)2147483647)
 		return (1);
-	else if (sign == -1 && nb > (unsigned long)2147483648UL)
+	else if (sign == -1 && nb > (unsigned long)2147483648)
 		return (1);
 	return (0);
 }
