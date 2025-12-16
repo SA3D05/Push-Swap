@@ -62,4 +62,5 @@ int		value_of(t_node *top, int target_index);
 int		get_min_value(t_node *top);
 int		get_max_value(t_node *top);
 void	short_sort(t_node **a, t_node **b);
+
 #endif

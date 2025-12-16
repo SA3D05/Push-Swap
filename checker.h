@@ -6,7 +6,7 @@
 /*   By: satifi <marvin@42.fr>                      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/06 10:41:27 by satifi            #+#    #+#             */
-/*   Updated: 2025/12/15 17:59:09 by satifi           ###   ########.fr       */
+/*   Updated: 2025/12/15 18:24:02 by satifi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void	ra_rb(t_node **top);
 void	rra_rrb(t_node **top);
 int		ft_diff(char *s1, char *s2);
 void	do_op(char *op, t_node **top_a, t_node **top_b);
-
 int		preper_input(char *str, t_node **top);
 int		is_valide(char *str);
 void	free_list(t_node *top);
@@ -48,7 +47,6 @@ int		to_int(char *str);
 int		is_valide(char *str);
 int		is_overflow(unsigned long nb, int sign);
 int		preper_input(char *str, t_node **top);
-
 char	*ft_strdup(const char *s);
 char	*get_next_line(int fd);
 char	*ft_strjoin(char *s1, char const *s2);
